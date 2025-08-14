@@ -1,0 +1,33 @@
+<div class="grocery-list-container">
+  <form (submit)="$event.preventDefault(); addItem()" class="add-form">
+    <input
+      type="text"
+      [(ngModel)]="newItemName"
+      name="newItemName"
+      placeholder="Add grocery item"
+      autocomplete="off"
+      (keydown)="onEnter($event)"
+      required
+    />
+    <button type="button" (click)="addItem()">Add</button>
+  </form>
+
+  <ul class="grocery-list">
+    <li *ngFor="let item of items$ | async" [class.bought]="item.bought">
+      <label>
+        <input
+          type="checkbox"
+          [checked]="item.bought"
+          (change)="toggleBought(item)"
+        />
+        <span>{{ item.name }}</span>
+      </label>
+      <button class="remove-btn" (click)="removeItem(item.id)" aria-label="Remove">
+        &times;
+      </button>
+    </li>
+    <li *ngIf="(items$ | async)?.length === 0" class="empty-state">
+      No groceries yet! Add your first item.
+    </li>
+  </ul>
+</div>
